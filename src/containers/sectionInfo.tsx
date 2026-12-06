@@ -1,59 +1,80 @@
 import {Button} from '@/components/ui/button';
 import {Mail, Smartphone} from 'lucide-react';
 
+const howIWork = [
+    'Translate operations into software — ERP, payments, documents',
+    'Ship the API and the UI',
+    'Remote, in English, with design and product',
+];
+
 export const SectionInfo = () => {
     return (
-        <section className="section-profile">
-            <div className="container mx-auto py-16">
-                <div className="flex">
-                    <div className="w-8/12 space-y-6">
-                        <h2 className="text-4xl font-semibold text-gray-700">
-                            About <span className="text-primary">Me</span>
+        <section id="about" className="section-profile">
+            <div className="container mx-auto py-24">
+                <div className="flex flex-col gap-12 lg:flex-row lg:items-start">
+                    <div className="space-y-6 lg:w-8/12">
+                        <h2 className="text-4xl font-semibold text-slate-800">
+                            About <span className="text-primary">me</span>
                         </h2>
-                        <p className="text-lg font-semibold text-gray-400">
-                            Professional <b className="text-gray-900">full-stack .Net developer</b> having +18 years
-                            experience
+                        <p className="text-xl font-medium text-slate-800">
+                            The person you call when a product has to talk to ERP, payments, and the UI
+                            — and still look like it was designed on purpose.
                         </p>
-                        <p className="text-lg text-gray-400">
-                            I am a brazilian full-stack developer, passionate and fast-learner professional with over 18
-                            years of experience in coding web sites, web applications and services using modern ASP.NET,
-                            ASP.MCV, HTML, CSS, Vue.js, React.js, and JavaScript.
+                        <p className="text-lg leading-relaxed text-slate-600">
+                            I started in Brazilian industry, owning the unglamorous systems that actually
+                            run a company: back-offices, payment gateways, document workflows, B2B and
+                            B2C. At Blockcerts I went remote: an Electron wallet, live video with Twilio
+                            and Jitsi, dashboards, and a team split across India, Canada, the US, and
+                            Europe.
                         </p>
-                        <p className="text-lg text-gray-400">
-                            During my career, I had the opportunity to be responsible for the developments of amazing
-                            projects and solutions focused on the delivery of new technologies, ERP integrations,
-                            franchising, banking operations, supply chain, process improvement, organizational
-                            re-structuring and solutions for retail.
+                        <p className="text-lg leading-relaxed text-slate-600">
+                            I sit with design and product, then ship the API and the UI. Mechatronic
+                            Engineering at PUC-PR; .NET since 2006, React when the product needs it.
                         </p>
 
-                        <div className="flex space-x-10">
-                            <div className="flex items-center">
-                                <Mail className=" text-gray-400" strokeWidth={1} />
-                                <label className="ml-1">gustavo@ushijima.com.br</label>
-                            </div>
+                        <ul className="space-y-2 border-l-2 border-primary/40 pl-4">
+                            {howIWork.map(line => (
+                                <li key={line} className="text-slate-700">
+                                    {line}
+                                </li>
+                            ))}
+                        </ul>
 
-                            <div className="flex items-center">
-                                <Smartphone className=" text-gray-400" strokeWidth={1} />
-                                <label className="ml-1">+55 (41) 99986-0717</label>
-                            </div>
+                        <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
+                            <a
+                                href="mailto:gustavo@ushijima.com.br"
+                                className="inline-flex items-center text-slate-700 hover:text-primary">
+                                <Mail className="text-primary" strokeWidth={1.5} />
+                                <span className="ml-2">gustavo@ushijima.com.br</span>
+                            </a>
+                            <a
+                                href="https://wa.me/5541999860717"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center text-slate-700 hover:text-primary">
+                                <Smartphone className="text-primary" strokeWidth={1.5} />
+                                <span className="ml-2">+55 (41) 99986-0717</span>
+                            </a>
                         </div>
 
-                        <div className="flex space-x-4">
-                            <div className="flex items-center">
-                                <Button
-                                    className="text-xl"
-                                    onClick={() => {
-                                        window.open('/GustavoUshijimaResume.pdf', '_blank');
-                                    }}>
-                                    Get my resume here
-                                </Button>
-                            </div>
+                        <div>
+                            <Button
+                                className="px-6 text-base"
+                                onClick={() => {
+                                    window.open('/GustavoUshijimaResume.pdf', '_blank');
+                                }}>
+                                Download resume
+                            </Button>
                         </div>
                     </div>
-                    <div className="w-1/12"></div>
-                    <div className="w-3/12 self-center">
-                        <div className="border-primary p-2 border-8 rounded-sm">
-                            <img src="/images/my-photo.jpg" alt="" className="w-full rounded-sm" />
+
+                    <div className="mx-auto w-64 max-w-full sm:w-80 lg:w-3/12 lg:pt-12">
+                        <div className="rounded-md border-2 border-primary p-1">
+                            <img
+                                src="/images/my-photo.jpg"
+                                alt="Portrait of Gustavo Ushijima"
+                                className="w-full rounded-sm"
+                            />
                         </div>
                     </div>
                 </div>

@@ -1,110 +1,74 @@
-import {useLayoutEffect} from 'react';
+import {SiteHeader} from './components/SiteHeader';
 import {SectionInfo} from './containers/sectionInfo';
 import {SectionSkills} from './containers/sectionSkills';
 import {SectionExperience} from './containers/sectionExperience';
 import {SectionRecommendation} from './containers/sectionRecommendation';
-import {SectionFooter} from './containers/sectionFooter';
 import {SectionPortfolio} from './containers/sectionPortfolio';
+import {SectionFooter} from './containers/sectionFooter';
 
 function App() {
-    useLayoutEffect(() => {
-        eval('headlineType()');
-
-        const rootElement = document.getElementById('root');
-        if (rootElement) {
-            rootElement.addEventListener('scroll', event => {
-                let section = document.elementFromPoint(1, 200) as HTMLElement;
-                const sectionClass = Array.from(section.classList).find(cls => cls.startsWith('section-'));
-                if (sectionClass) {
-                    document.querySelectorAll('nav > a').forEach(a => a.classList.remove('active'));
-                    document.querySelector(`[href="#${sectionClass}"]`)?.classList.add('active');
-                }
-
-                const target = event.target as HTMLElement;
-                if (target.scrollTop < 500) {
-                    document.body.classList.remove('fixed-header');
-                } else {
-                    document.body.classList.add('fixed-header');
-                }
-            });
-        }
-    }, []);
-
-    const onNavigateClick = (event: any) => {
-        let target = document.querySelector(`.${event.target.hash.slice(1)}`) as HTMLElement;
-        $('#root')
-            .stop()
-            .animate(
-                {
-                    scrollTop: target.offsetTop - 50,
-                },
-                500,
-            );
-        return false;
+    const goTo = (id: string) => {
+        document.getElementById(id)?.scrollIntoView({behavior: 'smooth'});
+        history.replaceState(null, '', `#${id}`);
     };
 
     return (
         <>
-            <section className="section-home h-screen relative bg-main">
-                <div className="flex flex-col h-full container mx-auto">
-                    <div className="flex justify-end main-header">
-                        <nav className="space-x-4">
-                            <a href="#section-home" className="text-sm" onClick={onNavigateClick}>
-                                Home
-                            </a>
-                            <a href="#section-profile" className="text-sm" onClick={onNavigateClick}>
-                                About
-                            </a>
-                            <a href="#section-skills" className="text-sm" onClick={onNavigateClick}>
-                                Skills
-                            </a>
-                            <a href="#section-experience" className="text-sm" onClick={onNavigateClick}>
-                                Experience
-                            </a>
-                            <a href="#section-recomendation" className="text-sm" onClick={onNavigateClick}>
-                                Testimonials
-                            </a>
-                            <a href="#section-portfolio" className="text-sm" onClick={onNavigateClick}>
-                                Portfolio
-                            </a>
-                            <a href="#section-footer" className="text-sm" onClick={onNavigateClick}>
-                                Contact
-                            </a>
-                        </nav>
-                    </div>
+            <SiteHeader />
 
-                    <div className="flex-1 flex items-center justify-center text-center">
-                        <div>
-                            <h2 className="text-4xl">Welcome!</h2>
-                            <h1 className="text-7xl py-4">
-                                I am <b className="text-primary">Gustavo Ushijima</b>
-                            </h1>
-                            <p className="cd-headline clip text-3xl">
-                                <span className="cd-words-wrapper">
-                                    <b className="is-visible">A Full-Stack .Net Developer</b>
-                                    <b>Great skills with jQuery + Bootstrap</b>
-                                    <b>Currently learning React and React Native</b>
-                                    <b>Skilled in communication, teamwork, and problem-solving</b>
-                                    <b>With a strong ability to adapt to new challenges and technologies.</b>
+            <section id="home" className="section-home relative flex min-h-screen bg-main">
+                <div className="container mx-auto flex flex-1 flex-col justify-center pb-24 pt-24">
+                    <div className="max-w-4xl">
+                        <p className="mb-4 text-sm font-medium uppercase tracking-[0.22em] text-primary">
+                            Senior Software Engineer
+                        </p>
+                        <h1 className="text-4xl font-medium leading-tight sm:text-6xl lg:text-7xl">
+                            Gustavo <span className="text-primary">Ushijima</span>
+                        </h1>
+                        <p className="mt-6 max-w-2xl text-lg text-white/80 sm:text-2xl sm:leading-snug">
+                            Eighteen years taking operational products to the browser — ERP, insurance,
+                            payments, then a fintech wallet used across time zones. I still write the C#
+                            and the React.
+                        </p>
+                        <div className="mt-8 flex flex-wrap gap-2">
+                            {['C#', '.NET', 'React', 'TypeScript', 'SQL'].map(item => (
+                                <span key={item} className="hero-chip">
+                                    {item}
                                 </span>
-                            </p>
+                            ))}
+                        </div>
+                        <div className="mt-10 flex flex-wrap gap-4">
+                            <a
+                                href="/GustavoUshijimaResume.pdf"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="hero-btn hero-btn-primary">
+                                Download resume
+                            </a>
+                            <button
+                                type="button"
+                                className="hero-btn hero-btn-ghost"
+                                onClick={() => goTo('contact')}>
+                                Get in touch
+                            </button>
                         </div>
                     </div>
-
-                    <div className="text-center">
-                        <a href="#about" className="scrolling-icon scrollto">
-                            <span className="go-down"></span>
-                        </a>
-                    </div>
                 </div>
+
+                <button
+                    type="button"
+                    className="scrolling-icon"
+                    aria-label="Scroll to about"
+                    onClick={() => goTo('about')}>
+                    <span className="go-down"></span>
+                </button>
             </section>
 
             <SectionInfo />
             <SectionSkills />
             <SectionExperience />
-            <SectionRecommendation />
             <SectionPortfolio />
-
+            <SectionRecommendation />
             <SectionFooter />
         </>
     );

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ushijima.com.br/sitemap.xml
