@@ -1,30 +1,37 @@
-# React + TypeScript + Vite
+# ushijima.com.br
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA Vite + React publicada em [ushijima.com.br](https://ushijima.com.br/).
 
-Currently, two official plugins are available:
+## Local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json', './tsconfig.app.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+npm ci
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Deploy
+
+O Git **não** envia arquivos para a SmarterASP. Um `git push` só atualiza o GitHub. Quem publica é o GitHub Actions em `.github/workflows/deploy.yml`.
+
+No push para `main` (ou em **Actions → Deploy to SmarterASP → Run workflow**):
+
+1. `npm ci` e `npm run build`
+2. envia a pasta `dist` por **FTPS explícito** (AUTH TLS, porta 21) para `win1043.site4now.net`, pasta **`/ushijima/`**
+3. tenta apagar `app_offline.htm` se o deploy Node da SmarterASP tiver deixado esse arquivo
+
+### Secrets
+
+No repositório **lgushijima/ushijima**: **Settings → Secrets and variables → Actions → Secrets** (não Variables).
+
+| Secret | Valor |
+| --- | --- |
+| `FTP_USERNAME` | usuário FTP (`lgushijima-001`) |
+| `FTP_PASSWORD` | senha atual do FTP |
+
+Cada repositório tem os próprios secrets. Os do `tools-ushijima` não valem aqui.
+
+### Host
+
+- O Action publica só o `dist` (site estático). Não é o Git Node da SmarterASP.
+- **Não use Deploy Now** do Node.js App na SmarterASP: esse fluxo cria `app_offline.htm` e o site cai com 503.
+- O protocolo do Action é `ftps` (explícito). `ftps-legacy` é TLS implícito e falha com `wrong version number` na porta 21.
