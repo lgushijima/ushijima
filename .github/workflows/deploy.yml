@@ -1,0 +1,43 @@
+name: Deploy to SmarterASP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish dist
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: win1043.site4now.net
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/
+          dangerous-clean-slate: false
+          timeout: 60000
+
+      - name: Remove app_offline.htm leftover
+        continue-on-error: true
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          curl --silent --show-error --fail --ftp-pasv --ftp-ssl --insecure \
+            --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
+            -Q "DELE app_offline.htm" \
+            ftp://win1043.site4now.net/ || true
