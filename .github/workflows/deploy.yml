@@ -33,12 +33,16 @@ jobs:
           dangerous-clean-slate: false
           timeout: 120000
 
-      - name: Remove app_offline.htm leftover
+      - name: Force-upload web.config and remove app_offline.htm
         continue-on-error: true
         env:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
+          curl --silent --show-error --ftp-pasv --ssl --insecure \
+            --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
+            -T dist/web.config \
+            ftp://win1043.site4now.net/ushijima/web.config
           curl --silent --show-error --ftp-pasv --ssl --insecure \
             --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
             -Q "DELE app_offline.htm" \
