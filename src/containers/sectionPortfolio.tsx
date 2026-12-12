@@ -1,3 +1,5 @@
+import {ArrowUpRight} from 'lucide-react';
+
 const cases = [
     {
         image: '/portfolio/projeto-bw-thumb.png',
@@ -102,6 +104,27 @@ export const SectionPortfolio = () => {
                         </a>
                     </p>
                 </div>
+
+                <a
+                    href="https://tools.ushijima.com.br/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-8 flex flex-col gap-3 rounded-xl border border-primary/25 bg-white p-8 shadow-sm transition hover:border-primary sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                            Live side project
+                        </p>
+                        <h3 className="mt-2 text-lg font-semibold text-slate-800">Ushijima Tools</h3>
+                        <p className="mt-1 max-w-2xl text-slate-600">
+                            A small personal toolkit I keep online: weather for Brazilian cities, Série A
+                            football, and public social video downloads.
+                        </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
+                        tools.ushijima.com.br
+                        <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                </a>
             </div>
         </section>
     );

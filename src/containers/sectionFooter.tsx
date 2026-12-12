@@ -83,6 +83,16 @@ export const SectionFooter = () => {
 
             <div className="border-t border-slate-200 bg-neutral-50 py-6 text-center">
                 <p className="text-sm text-slate-700">© {new Date().getFullYear()} ushijima.com.br</p>
+                <p className="mt-1 text-sm text-slate-600">
+                    Personal toolkit:{' '}
+                    <a
+                        href="https://tools.ushijima.com.br/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-primary hover:underline">
+                        tools.ushijima.com.br
+                    </a>
+                </p>
                 <p className="mt-1 text-xs text-slate-500">React, TypeScript, and Lucide icons</p>
             </div>
         </footer>
