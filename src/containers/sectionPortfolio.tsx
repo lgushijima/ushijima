@@ -1,40 +1,52 @@
-import {ArrowUpRight} from 'lucide-react';
-
 const cases = [
     {
-        image: '/portfolio/projeto-bw-thumb.png',
+        image: '/portfolio/work-wallet.jpg',
         kicker: 'Desktop · Web3',
-        title: 'Blockchain wallet',
+        title: 'Carteira blockchain',
         summary:
-            'Electron desktop wallet for NFTs, transactions, and balances, with live chat, payments, and role-based access on a .NET Core API.',
-        stack: ['.NET Core', 'C#', 'Electron', 'Ethers.js', 'SignalR', 'MSSQL'],
+            'Aplicação desktop para carteiras digitais: saldos, transações, permissões e comunicação em tempo real, com API .NET Core no centro da operação.',
+        stack: ['.NET Core', 'Electron', 'MSSQL'],
     },
     {
-        image: '/portfolio/projeto-cg-thumb.png',
-        kicker: 'Mobile',
-        title: 'Poultry farm management',
+        image: '/portfolio/work-farm.jpg',
+        kicker: 'Mobile · Operação',
+        title: 'Gestão de granja',
         summary:
-            'Offline-first React Native app for farm operations — dashboards, import/export, local storage, and a companion web view.',
-        stack: ['React Native', 'Redux', 'React Query', 'Tailwind'],
+            'Aplicativo móvel para o campo, com uso offline, dashboards operacionais e visão web de apoio à gestão da produção.',
+        stack: ['React Native', 'Integrações'],
     },
     {
-        image: '/portfolio/projeto-bp-thumb.png',
-        kicker: 'Web · Operations',
-        title: 'Parking management',
+        image: '/portfolio/work-parking.jpg',
+        kicker: 'Web · Operação',
+        title: 'Gestão de estacionamento',
         summary:
-            'ASP.NET MVC SPA for reservations, access control, live dashboards, and email alerts across sites.',
-        stack: ['ASP.NET MVC', 'C#', 'MSSQL', 'SignalR', 'Highcharts'],
+            'Sistema web para reservas, controle de acesso, painéis ao vivo e alertas em múltiplos sítios.',
+        stack: ['ASP.NET MVC', '.NET', 'MSSQL'],
     },
-];
-
-const alsoShipped = [
-    'Abrigo Deus Cristo e Caridade',
-    'InnoCheff restaurant orders',
-    'CityComputer site & admin',
-    'Inno Tech website',
-    'WFR Sistemas site & admin',
-    'Racco Cosméticos site & admin',
-    'Medlux site & support tickets',
+    {
+        image: '/portfolio/work-nfe.jpg',
+        kicker: 'Fiscal · Integração',
+        title: 'Integração de nota fiscal com a SEFAZ',
+        summary:
+            'Emissão, consulta e acompanhamento de documentos fiscais eletrônicos junto à SEFAZ, com persistência segura e rastreio do ciclo de vida da nota.',
+        stack: ['.NET', 'MSSQL'],
+    },
+    {
+        image: '/portfolio/work-analytics.jpg',
+        kicker: 'Dados · Integração',
+        title: 'Integração com sistemas terceirizados',
+        summary:
+            'Importação e consolidação de dados de sistemas externos para geração de relatórios analíticos e de performance, com rotinas confiáveis em .NET.',
+        stack: ['.NET', 'MSSQL'],
+    },
+    {
+        image: '/portfolio/work-mvp.jpg',
+        kicker: 'Produto · Startup',
+        title: 'Protótipos e MVPs para startups',
+        summary:
+            'Desenvolvimento de plataformas e conceitos inovadores para empresas em estágio inicial — do primeiro recorte navegável à validação com usuários reais.',
+        stack: ['.NET', 'Frameworks modernos'],
+    },
 ];
 
 export const SectionPortfolio = () => {
@@ -42,12 +54,13 @@ export const SectionPortfolio = () => {
         <section id="work" className="section-portfolio bg-neutral-50">
             <div className="container mx-auto py-24">
                 <div className="mx-auto max-w-3xl space-y-4 text-center">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Trabalho</p>
                     <h2 className="text-4xl font-semibold text-slate-800">
-                        Selected <span className="text-primary">work</span>
+                        O que já <span className="text-primary">saiu</span> da oficina
                     </h2>
                     <p className="text-lg leading-relaxed text-slate-600">
-                        A few products that show the range — desktop, mobile, and operations web.
-                        Dozens of other sites and internal tools sit behind these.
+                        Operação, integrações fiscais e de dados, e produtos em estágio inicial — o
+                        tipo de entrega que a Ushijima Tech realiza.
                     </p>
                 </div>
 
@@ -56,11 +69,11 @@ export const SectionPortfolio = () => {
                         <article
                             key={item.title}
                             className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                            <div className="flex h-52 items-center justify-center bg-slate-100 p-6">
+                            <div className="h-52 overflow-hidden bg-slate-100">
                                 <img
                                     src={item.image}
-                                    alt={item.title}
-                                    className="max-h-full max-w-full object-contain"
+                                    alt=""
+                                    className="h-full w-full object-cover"
                                 />
                             </div>
                             <div className="space-y-3 p-6">
@@ -80,51 +93,6 @@ export const SectionPortfolio = () => {
                         </article>
                     ))}
                 </div>
-
-                <div className="mt-16 rounded-xl border border-slate-200 bg-white p-8">
-                    <h3 className="text-lg font-semibold text-slate-800">Also shipped</h3>
-                    <p className="mt-1 text-slate-600">
-                        Websites and admin panels in ASP.NET MVC, C#, MSSQL, and Bootstrap.
-                    </p>
-                    <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                        {alsoShipped.map(name => (
-                            <li key={name} className="text-slate-700">
-                                {name}
-                            </li>
-                        ))}
-                    </ul>
-                    <p className="mt-8 text-slate-600">
-                        UI kits and plugins:{' '}
-                        <a
-                            href="https://codecanyon.net/user/lgushijima"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-semibold text-primary hover:underline">
-                            Codecanyon profile
-                        </a>
-                    </p>
-                </div>
-
-                <a
-                    href="https://tools.ushijima.com.br/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-8 flex flex-col gap-3 rounded-xl border border-primary/25 bg-white p-8 shadow-sm transition hover:border-primary sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                            Live side project
-                        </p>
-                        <h3 className="mt-2 text-lg font-semibold text-slate-800">Ushijima Tools</h3>
-                        <p className="mt-1 max-w-2xl text-slate-600">
-                            A small personal toolkit I keep online: weather for Brazilian cities, Série A
-                            football, and public social video downloads.
-                        </p>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
-                        tools.ushijima.com.br
-                        <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                </a>
             </div>
         </section>
     );

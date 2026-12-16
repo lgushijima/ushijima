@@ -1,10 +1,21 @@
 import {SiteHeader} from './components/SiteHeader';
-import {SectionInfo} from './containers/sectionInfo';
-import {SectionSkills} from './containers/sectionSkills';
-import {SectionExperience} from './containers/sectionExperience';
-import {SectionRecommendation} from './containers/sectionRecommendation';
+import {SectionServices} from './containers/sectionSkills';
+import {SectionMethod} from './containers/sectionExperience';
+import {SectionStudio} from './containers/sectionInfo';
+import {SectionEngagement} from './containers/sectionRecommendation';
 import {SectionPortfolio} from './containers/sectionPortfolio';
 import {SectionFooter} from './containers/sectionFooter';
+
+const ticker = [
+    'Indústria',
+    'Seguros',
+    'Pagamentos',
+    'Fintech',
+    'Integrações',
+    'Gestão',
+    'Freelance',
+    'Sistemas',
+];
 
 function App() {
     const goTo = (id: string) => {
@@ -16,59 +27,56 @@ function App() {
         <>
             <SiteHeader />
 
-            <section id="home" className="section-home relative flex min-h-screen bg-main">
-                <div className="container mx-auto flex flex-1 flex-col justify-center pb-24 pt-24">
+            <section id="home" className="section-home relative flex min-h-screen flex-col bg-main">
+                <div className="container mx-auto flex flex-1 flex-col justify-center pb-28 pt-24">
                     <div className="max-w-4xl">
                         <p className="mb-4 text-sm font-medium uppercase tracking-[0.22em] text-primary">
-                            Senior Software Engineer
+                            Ushijima Tech
                         </p>
-                        <h1 className="text-4xl font-medium leading-tight sm:text-6xl lg:text-7xl">
-                            Gustavo <span className="text-primary">Ushijima</span>
+                        <h1 className="text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">
+                            Desenvolvimento de <span className="text-primary">software</span> e sistemas.
                         </h1>
-                        <p className="mt-6 max-w-2xl text-lg text-white/80 sm:text-2xl sm:leading-snug">
-                            Eighteen years taking operational products to the browser — ERP, insurance,
-                            payments, then a fintech wallet used across time zones. I still write the C#
-                            and the React.
+                        <p className="mt-6 max-w-2xl text-lg text-white/80 sm:text-xl sm:leading-relaxed">
+                            Atendemos projetos de diferentes portes — do trabalho pontual às integrações
+                            e às plataformas completas — com uma equipe dedicada e experiência em
+                            indústria, seguros, pagamentos e fintech.
                         </p>
-                        <div className="mt-8 flex flex-wrap gap-2">
-                            {['C#', '.NET', 'React', 'TypeScript', 'SQL'].map(item => (
-                                <span key={item} className="hero-chip">
-                                    {item}
-                                </span>
-                            ))}
-                        </div>
                         <div className="mt-10 flex flex-wrap gap-4">
-                            <a
-                                href="/GustavoUshijimaResume.pdf"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="hero-btn hero-btn-primary">
-                                Download resume
+                            <a href="mailto:contato@ushijima.com.br" className="hero-btn hero-btn-primary">
+                                Solicitar proposta
                             </a>
                             <button
                                 type="button"
                                 className="hero-btn hero-btn-ghost"
-                                onClick={() => goTo('contact')}>
-                                Get in touch
+                                onClick={() => goTo('work')}>
+                                Ver trabalho
                             </button>
                         </div>
+                    </div>
+                </div>
+
+                <div className="ticker" aria-hidden="true">
+                    <div className="ticker-track">
+                        {[...ticker, ...ticker].map((item, index) => (
+                            <span key={`${item}-${index}`}>{item}</span>
+                        ))}
                     </div>
                 </div>
 
                 <button
                     type="button"
                     className="scrolling-icon"
-                    aria-label="Scroll to about"
-                    onClick={() => goTo('about')}>
+                    aria-label="Ir para serviços"
+                    onClick={() => goTo('services')}>
                     <span className="go-down"></span>
                 </button>
             </section>
 
-            <SectionInfo />
-            <SectionSkills />
-            <SectionExperience />
+            <SectionServices />
+            <SectionMethod />
             <SectionPortfolio />
-            <SectionRecommendation />
+            <SectionEngagement />
+            <SectionStudio />
             <SectionFooter />
         </>
     );

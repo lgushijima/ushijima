@@ -1,79 +1,55 @@
-import {Button} from '@/components/ui/button';
-import {Mail, Smartphone} from 'lucide-react';
-
-const howIWork = [
-    'Translate operations into software — ERP, payments, documents',
-    'Ship the API and the UI',
-    'Remote, in English, with design and product',
+const seals = [
+    {src: '/images/tech/dotnet.svg', label: '.NET', name: 'Microsoft .NET'},
+    {src: '/images/tech/mssql.svg', label: 'SQL Server', name: 'Microsoft SQL Server'},
+    {src: '/images/tech/azure.svg', label: 'Azure', name: 'Microsoft Azure'},
 ];
 
-export const SectionInfo = () => {
+export const SectionStudio = () => {
     return (
         <section id="about" className="section-profile">
             <div className="container mx-auto py-24">
-                <div className="flex flex-col gap-12 lg:flex-row lg:items-start">
-                    <div className="space-y-6 lg:w-8/12">
+                <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+                    <div className="space-y-6 lg:col-span-6">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Empresa</p>
                         <h2 className="text-4xl font-semibold text-slate-800">
-                            About <span className="text-primary">me</span>
+                            Experiência a serviço do <span className="text-primary">seu projeto</span>
                         </h2>
-                        <p className="text-xl font-medium text-slate-800">
-                            The person you call when a product has to talk to ERP, payments, and the UI
-                            — and still look like it was designed on purpose.
+                        <p className="text-lg leading-relaxed text-slate-600">
+                            A Ushijima Tech atende demandas de diferentes portes: de trabalhos pontuais
+                            de freelance a integrações entre sistemas e plataformas completas de gestão.
+                            Cada projeto é tratado com o mesmo critério — entender o negócio, respeitar
+                            o que já existe e entregar com responsabilidade.
                         </p>
                         <p className="text-lg leading-relaxed text-slate-600">
-                            I started in Brazilian industry, owning the unglamorous systems that actually
-                            run a company: back-offices, payment gateways, document workflows, B2B and
-                            B2C. At Blockcerts I went remote: an Electron wallet, live video with Twilio
-                            and Jitsi, dashboards, and a team split across India, Canada, the US, and
-                            Europe.
+                            Contamos com uma equipe de elevada dedicação, formada por profissionais
+                            qualificados e competentes, com trajetória em indústria, seguros, pagamentos
+                            e fintech. Essa diversidade de segmentos nos ajuda a conversar com operação,
+                            financeiro e produto sem perder o foco no resultado.
                         </p>
                         <p className="text-lg leading-relaxed text-slate-600">
-                            I sit with design and product, then ship the API and the UI. Mechatronic
-                            Engineering at PUC-PR; .NET since 2006, React when the product needs it.
+                            Possuímos ampla experiência com as ferramentas e a plataforma Microsoft, bem
+                            como com frameworks modernos de mercado, escolhendo a stack que melhor
+                            sustenta o sistema no dia a dia do cliente.
                         </p>
 
-                        <ul className="space-y-2 border-l-2 border-primary/40 pl-4">
-                            {howIWork.map(line => (
-                                <li key={line} className="text-slate-700">
-                                    {line}
+                        <ul className="tech-seals" aria-label="Tecnologias">
+                            {seals.map(seal => (
+                                <li key={seal.label} className="tech-seal">
+                                    <img src={seal.src} alt="" />
+                                    <span>
+                                        <strong>{seal.label}</strong>
+                                        {seal.name}
+                                    </span>
                                 </li>
                             ))}
                         </ul>
-
-                        <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
-                            <a
-                                href="mailto:gustavo@ushijima.com.br"
-                                className="inline-flex items-center text-slate-700 hover:text-primary">
-                                <Mail className="text-primary" strokeWidth={1.5} />
-                                <span className="ml-2">gustavo@ushijima.com.br</span>
-                            </a>
-                            <a
-                                href="https://wa.me/5541999860717"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center text-slate-700 hover:text-primary">
-                                <Smartphone className="text-primary" strokeWidth={1.5} />
-                                <span className="ml-2">+55 (41) 99986-0717</span>
-                            </a>
-                        </div>
-
-                        <div>
-                            <Button
-                                className="px-6 text-base"
-                                onClick={() => {
-                                    window.open('/GustavoUshijimaResume.pdf', '_blank');
-                                }}>
-                                Download resume
-                            </Button>
-                        </div>
                     </div>
 
-                    <div className="mx-auto w-64 max-w-full sm:w-80 lg:w-3/12 lg:pt-12">
-                        <div className="rounded-md border-2 border-primary p-1">
+                    <div className="lg:col-span-6">
+                        <div className="studio-photo">
                             <img
-                                src="/images/my-photo.jpg"
-                                alt="Portrait of Gustavo Ushijima"
-                                className="w-full rounded-sm"
+                                src="/images/studio.jpg"
+                                alt="Reunião de trabalho da Ushijima Tech"
                             />
                         </div>
                     </div>

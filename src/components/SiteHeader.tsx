@@ -3,12 +3,11 @@ import {Menu, X} from 'lucide-react';
 import {cn} from '@/lib/utils';
 
 export const NAV_ITEMS = [
-    {id: 'about', label: 'About'},
-    {id: 'skills', label: 'Skills'},
-    {id: 'experience', label: 'Experience'},
-    {id: 'work', label: 'Work'},
-    {id: 'testimonials', label: 'Testimonials'},
-    {id: 'contact', label: 'Contact'},
+    {id: 'services', label: 'Serviços'},
+    {id: 'method', label: 'Método'},
+    {id: 'work', label: 'Trabalho'},
+    {id: 'about', label: 'Empresa'},
+    {id: 'contact', label: 'Contato'},
 ] as const;
 
 export function SiteHeader() {
@@ -63,17 +62,22 @@ export function SiteHeader() {
                 'site-header',
                 scrolled || open ? 'site-header-solid' : 'site-header-transparent',
             )}>
-            <div className="container mx-auto flex h-16 items-center justify-between gap-4">
-                <a href="#home" className="brand" onClick={event => goTo(event, 'home')}>
-                    <span className="brand-mark" aria-hidden="true">
-                        U
-                    </span>
-                    <span className="brand-name">
-                        Gustavo <span>Ushijima</span>
+            <div className="header-bar container mx-auto flex h-16 items-center justify-between gap-4">
+                <a
+                    href="#home"
+                    className="brand"
+                    aria-label="Ushijima Tech"
+                    onClick={event => goTo(event, 'home')}>
+                    <span className="brand-logo-wrap">
+                        <img
+                            src="/images/ushijima-tech-logo.png"
+                            alt="Ushijima Tech"
+                            className="brand-logo"
+                        />
                     </span>
                 </a>
 
-                <nav className="site-nav hidden items-center xl:flex" aria-label="Primary">
+                <nav className="site-nav hidden items-center xl:flex" aria-label="Principal">
                     {NAV_ITEMS.map(item => (
                         <a
                             key={item.id}
@@ -83,19 +87,15 @@ export function SiteHeader() {
                             {item.label}
                         </a>
                     ))}
-                    <a
-                        href="/GustavoUshijimaResume.pdf"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="resume-link">
-                        Resume
+                    <a href="mailto:contato@ushijima.com.br" className="resume-link">
+                        Briefing
                     </a>
                 </nav>
 
                 <button
                     type="button"
                     className="inline-flex h-10 w-10 items-center justify-center rounded-md xl:hidden"
-                    aria-label={open ? 'Close menu' : 'Open menu'}
+                    aria-label={open ? 'Fechar menu' : 'Abrir menu'}
                     aria-expanded={open}
                     onClick={() => setOpen(value => !value)}>
                     {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -115,11 +115,9 @@ export function SiteHeader() {
                             </a>
                         ))}
                         <a
-                            href="/GustavoUshijimaResume.pdf"
-                            target="_blank"
-                            rel="noreferrer"
+                            href="mailto:contato@ushijima.com.br"
                             className="mobile-nav-link font-semibold text-primary">
-                            Resume
+                            Briefing
                         </a>
                     </div>
                 </nav>

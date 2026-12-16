@@ -67,11 +67,10 @@
     body.nav-open {
         overflow: hidden;
     }
-    #about,
-    #skills,
-    #experience,
+    #services,
+    #method,
     #work,
-    #testimonials,
+    #about,
     #contact {
         scroll-margin-top: 4rem;
     }
@@ -124,41 +123,45 @@
 }
 .site-header-transparent {
     color: #fff;
-    background: transparent;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .site-header-solid {
     color: #1e293b;
     background: #fff;
     box-shadow: 0 1px 0 #ececec;
 }
+.site-header-transparent .header-bar {
+    min-height: 4.5rem;
+}
+.site-header-transparent .brand-logo-wrap {
+    padding: 0.4rem 0.75rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.site-header-transparent .brand-logo {
+    height: 2.55rem;
+}
 
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
     text-decoration: none;
     color: inherit;
 }
-.brand-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.375rem;
-    background: #ff7200;
-    color: #fff;
-    font-family: 'Rubik', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1;
+.brand-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.55rem;
+    border-radius: 0.4rem;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
 }
-.brand-name {
-    font-family: 'Rubik', sans-serif;
-    font-size: 1rem;
-    letter-spacing: 0.01em;
-}
-.brand-name span {
-    color: #ff7200;
+.brand-logo {
+    display: block;
+    height: 2.15rem;
+    width: auto;
 }
 
 .site-nav-link {
@@ -216,6 +219,21 @@
     color: #ff7200;
 }
 
+.hero-logo-plate {
+    display: inline-flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+.hero-logo-plate img {
+    height: 3.4rem;
+    width: auto;
+    display: block;
+}
+
 .hero-chip {
     display: inline-flex;
     align-items: center;
@@ -225,6 +243,162 @@
     font-size: 0.8rem;
     letter-spacing: 0.04em;
     color: rgba(255, 255, 255, 0.9);
+}
+
+.service-card {
+    height: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 1.75rem 1.5rem;
+}
+.service-card-index {
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #ff7200;
+}
+
+.method-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+.method-num {
+    font-family: 'Rubik', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #ff7200;
+}
+
+.split-board {
+    display: grid;
+    gap: 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
+@media (min-width: 768px) {
+    .split-board {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.split-yes,
+.split-no {
+    padding: 2rem 1.75rem;
+}
+.split-yes {
+    background: #ff7200;
+    color: #fff;
+}
+.split-no {
+    background: #09090b;
+    color: #e4e4e7;
+}
+.split-list {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+}
+.split-list li {
+    padding-left: 1.1rem;
+    position: relative;
+}
+.split-yes .split-list li::before {
+    content: '+';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+}
+.split-no .split-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: #ff7200;
+}
+
+.studio-photo {
+    overflow: hidden;
+    border-radius: 0.5rem;
+    border: 2px solid #ff7200;
+    padding: 0.25rem;
+    background: #fff;
+}
+.studio-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 0.25rem;
+}
+
+.tech-seals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.tech-seal {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 7.25rem;
+    padding: 0.85rem 0.5rem 0.7rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: #fff;
+    text-align: center;
+}
+.tech-seal img {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+.tech-seal span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-size: 0.65rem;
+    color: #64748b;
+}
+.tech-seal strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.ticker {
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.35);
+}
+.ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+    padding: 0.7rem 0;
+    animation: ticker 28s linear infinite;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+@keyframes ticker {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .hero-btn {
@@ -280,7 +454,7 @@ a {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 30px;
+    bottom: 88px;
     height: 52px;
     width: 36px;
     margin: auto;

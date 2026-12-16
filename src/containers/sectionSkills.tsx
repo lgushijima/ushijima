@@ -1,59 +1,50 @@
-const groups = [
+const services = [
     {
-        title: 'Backend',
-        items: ['C#', '.NET', 'ASP.NET', 'REST APIs', 'MS SQL'],
+        index: '01',
+        title: 'Sistemas de operação',
+        body: 'Back-office, ERP satélite, estoque, documentos, o que o time usa toda segunda-feira — não o que aparece só no pitch.',
     },
     {
-        title: 'Frontend',
-        items: ['React', 'TypeScript', 'Tailwind', 'React Query', 'Vue.js'],
+        index: '02',
+        title: 'APIs e integrações',
+        body: 'Pagamentos, gateways, arquivos fiscais, B2B. O sistema conversa com o resto da empresa sem planilha no meio.',
     },
     {
-        title: 'Apps',
-        items: ['Electron', 'React Native', 'SignalR', 'Ethers.js'],
+        index: '03',
+        title: 'Produto no browser',
+        body: 'SPA em React com a API em .NET. Tela que o operador entende e o financeiro fecha. Design entra no mesmo ciclo, não depois.',
+    },
+    {
+        index: '04',
+        title: 'Resgate e modernização',
+        body: 'Código legado que ainda fatura. Refatoramos o que trava, sem reescrever o mundo nem inventar um segundo sistema paralelo.',
     },
 ];
 
-export const SectionSkills = () => {
+export const SectionServices = () => {
     return (
-        <section id="skills" className="section-skills bg-neutral-50">
+        <section id="services" className="section-skills bg-neutral-50">
             <div className="container mx-auto py-24">
                 <div className="mx-auto max-w-3xl space-y-4 text-center">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Serviços</p>
                     <h2 className="text-4xl font-semibold text-slate-800">
-                        Skills I <span className="text-primary">use</span>
+                        Quatro frentes. <span className="text-primary">Uma</span> responsabilidade.
                     </h2>
                     <p className="text-lg leading-relaxed text-slate-600">
-                        Strongest when the work is full-stack: SQL and APIs on one side, a UI that
-                        non-engineers can use on the other.
+                        Freelance profissional: você fala com quem escreve o código. Escopo fechado ou
+                        acompanhamento contínuo — o combinado vale.
                     </p>
                 </div>
 
-                <div className="mt-16 grid gap-10 md:grid-cols-3">
-                    {groups.map(group => (
-                        <div key={group.title}>
-                            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
-                                {group.title}
-                            </h3>
-                            <div className="flex flex-wrap gap-2">
-                                {group.items.map(item => (
-                                    <span key={item} className="skill-chip">
-                                        {item}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
+                <div className="mt-16 grid gap-6 md:grid-cols-2">
+                    {services.map(item => (
+                        <article key={item.index} className="service-card">
+                            <p className="service-card-index">{item.index}</p>
+                            <h3 className="mt-3 text-2xl font-semibold text-slate-800">{item.title}</h3>
+                            <p className="mt-3 leading-relaxed text-slate-600">{item.body}</p>
+                        </article>
                     ))}
                 </div>
-
-                <p className="mt-12 text-center text-sm text-slate-500">
-                    Also used in production: Bootstrap, MediatR, OpenAPI/Swagger, Redux, Zod.{' '}
-                    <a
-                        href="https://www.hackerrank.com/lgu85"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-semibold text-primary hover:underline">
-                        HackerRank
-                    </a>
-                </p>
             </div>
         </section>
     );

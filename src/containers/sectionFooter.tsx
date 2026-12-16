@@ -1,32 +1,34 @@
-import {Github, Linkedin, Mail, MapPin, Smartphone} from 'lucide-react';
+import {Building2, Mail, MapPin} from 'lucide-react';
 
 const contacts = [
     {
-        icon: MapPin,
-        title: 'Location',
+        icon: Building2,
+        title: 'Empresa',
         body: (
             <p>
-                Terra Boa, Paraná
+                Ushijima Tech
                 <br />
-                Brazil
+                CNPJ 48.741.035/0001-08
             </p>
         ),
     },
     {
-        icon: Smartphone,
-        title: 'WhatsApp',
+        icon: MapPin,
+        title: 'Sede',
         body: (
-            <a href="https://wa.me/5541999860717" target="_blank" rel="noreferrer" className="hover:text-primary">
-                +55 (41) 99986-0717
-            </a>
+            <p>
+                Curitiba / PR
+                <br />
+                Brasil
+            </p>
         ),
     },
     {
         icon: Mail,
-        title: 'Email',
+        title: 'Contato',
         body: (
-            <a href="mailto:gustavo@ushijima.com.br" className="hover:text-primary">
-                gustavo@ushijima.com.br
+            <a href="mailto:contato@ushijima.com.br" className="hover:text-primary">
+                contato@ushijima.com.br
             </a>
         ),
     },
@@ -37,13 +39,16 @@ export const SectionFooter = () => {
         <footer id="contact" className="section-footer bg-white">
             <div className="container mx-auto py-20">
                 <div className="mb-12 text-center">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contact</p>
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contato</p>
                     <h2 className="text-4xl font-semibold text-slate-800">
-                        Let&apos;s <span className="text-primary">talk</span>
+                        Fale com a <span className="text-primary">Ushijima Tech</span>
                     </h2>
                     <p className="mt-3 text-slate-600">
-                        Open to remote product work. Email and WhatsApp are the fastest.
+                        Estamos à disposição para avaliar sua demanda e apresentar uma proposta.
                     </p>
+                    <a href="mailto:contato@ushijima.com.br" className="hero-btn hero-btn-primary mt-8">
+                        Escrever para contato@ushijima.com.br
+                    </a>
                 </div>
 
                 <div className="grid gap-6 sm:grid-cols-3">
@@ -60,40 +65,12 @@ export const SectionFooter = () => {
                         );
                     })}
                 </div>
-
-                <div className="mt-10 flex justify-center gap-3">
-                    <a
-                        href="https://linkedin.com/in/gustavoushijima"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="LinkedIn"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 hover:border-primary hover:text-primary">
-                        <Linkedin className="h-5 w-5" strokeWidth={1.5} />
-                    </a>
-                    <a
-                        href="https://github.com/lgushijima"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="GitHub"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 hover:border-primary hover:text-primary">
-                        <Github className="h-5 w-5" strokeWidth={1.5} />
-                    </a>
-                </div>
             </div>
 
             <div className="border-t border-slate-200 bg-neutral-50 py-6 text-center">
-                <p className="text-sm text-slate-700">© {new Date().getFullYear()} ushijima.com.br</p>
-                <p className="mt-1 text-sm text-slate-600">
-                    Personal toolkit:{' '}
-                    <a
-                        href="https://tools.ushijima.com.br/"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-semibold text-primary hover:underline">
-                        tools.ushijima.com.br
-                    </a>
+                <p className="text-sm text-slate-700">
+                    © {new Date().getFullYear()} Ushijima Tech · CNPJ 48.741.035/0001-08
                 </p>
-                <p className="mt-1 text-xs text-slate-500">React, TypeScript, and Lucide icons</p>
             </div>
         </footer>
     );
